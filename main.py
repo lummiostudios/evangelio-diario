@@ -1,0 +1,62 @@
+"""Orquestador: selector -> narrador -> publicador.
+
+Uso:
+    python main.py                      # episodio de hoy
+    python main.py --fecha 2026-12-25   # una fecha concreta
+    python main.py --solo-texto         # muestra el pasaje, sin generar audio
+    python main.py --proximos 7         # lista los pasajes de los próximos días
+"""
+import argparse
+import json
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from agentes import narrador, publicador, selector
+
+RAIZ = Path(__file__).resolve().parent
+
+
+def main() -> None:
+    config = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+    p = argparse.ArgumentParser()
+    p.add_argument("--fecha", help="AAAA-MM-DD (por defecto, hoy en la zona horaria configurada)")
+    p.add_argument("--solo-texto", action="store_true")
+    p.add_argument("--proximos", type=int, default=0)
+    p.add_argument("--forzar", action="store_true", help="regenerar aunque ya exista")
+    args = p.parse_args()
+
+    hoy = datetime.now(ZoneInfo(config["zona_horaria"])).date()
+    fecha = date.fromisoformat(args.fecha) if args.fecha else hoy
+
+    if args.proximos:
+        for i in range(args.proximos):
+            f = fecha + timedelta(days=i)
+            pz = selector.elegir(f, config)
+            etiqueta = pz.ocasion or pz.tiempo
+            print(f"{f} {f.strftime('%a')}  {pz.referencia:<17} {pz.titulo:<52} {etiqueta}")
+        return
+
+    pasaje = selector.elegir(fecha, config)
+    print(f"[selector]   {fecha}: {pasaje.ocasion or pasaje.tiempo or 'Tiempo Ordinario'} | "
+          f"{pasaje.referencia} — {pasaje.titulo} "
+          f"({len(pasaje.versiculos)} versículos)")
+    if args.solo_texto:
+        print("\n" + pasaje.texto)
+        return
+
+    if publicador.ya_publicado(fecha) and not args.forzar:
+        print("[publicador] Ya existe el episodio de esta fecha. Nada que hacer.")
+        return
+
+    mp3 = RAIZ / "docs" / "episodios" / f"{fecha.isoformat()}.mp3"
+    segundos = narrador.narrar(pasaje, config, mp3)
+    print(f"[narrador]   {mp3.name}: {segundos / 60:.1f} min")
+
+    publicador.registrar(fecha, pasaje, mp3, segundos)
+    feed = publicador.generar_feed(config)
+    print(f"[publicador] feed actualizado: {feed.relative_to(RAIZ)}")
+
+
+if __name__ == "__main__":
+    main()

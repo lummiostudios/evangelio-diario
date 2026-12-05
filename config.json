@@ -1,0 +1,29 @@
+{
+  "titulo": "Evangelio del día",
+  "autor": "TU NOMBRE",
+  "email": "tu-email@ejemplo.com",
+  "descripcion": "Cada día, un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909 (dominio público). Narración con voz sintética.",
+  "url_base": "https://TU-USUARIO.github.io/evangelio-diario",
+  "idioma": "es",
+  "categoria": "Religion & Spirituality",
+  "subcategoria": "Christianity",
+
+  "zona_horaria": "America/Montevideo",
+  "hora_publicacion": "05:00",
+  "semilla": "evangelio-diario",
+
+  "intro": "{encabezado}Evangelio según san {libro}. {referencia_hablada}. {titulo}.",
+  "cierre": "Hasta aquí la lectura de hoy.",
+
+  "tts": {
+    "proveedor": "edge",
+    "edge_voz": "es-UY-MateoNeural",
+    "edge_velocidad": "-5%",
+    "azure_region": "eastus",
+    "azure_voz": "es-UY-MateoNeural",
+    "azure_velocidad": "-5%",
+    "openai_modelo": "gpt-4o-mini-tts",
+    "openai_voz": "onyx",
+    "openai_instrucciones": "Lee en español rioplatense, con tono sereno, pausado y reverente, como una lectura en voz alta en una capilla."
+  }
+}
