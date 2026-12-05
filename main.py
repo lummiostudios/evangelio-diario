@@ -46,7 +46,8 @@ def main() -> None:
         return
 
     if publicador.ya_publicado(fecha) and not args.forzar:
-        print("[publicador] Ya existe el episodio de esta fecha. Nada que hacer.")
+        publicador.generar_feed(config)
+        print("[publicador] El episodio ya existía; feed regenerado con el config actual.")
         return
 
     mp3 = RAIZ / "docs" / "episodios" / f"{fecha.isoformat()}.mp3"
