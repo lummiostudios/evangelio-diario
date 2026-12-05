@@ -2,19 +2,16 @@
   "titulo": "Evangelio del día",
   "autor": "Por Lummio Studios: Esteban Martínez",
   "email": "esmartinezb@gmail.com",
-  "descripcion": "Empieza el día con un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909.",
+  "descripcion": "Empieza el día con un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909. Incluye una breve reflexión generada con inteligencia artificial.",
   "url_base": "https://lummiostudios.github.io/evangelio-diario",
   "idioma": "es",
   "categoria": "Religion & Spirituality",
   "subcategoria": "Christianity",
-
   "zona_horaria": "America/Montevideo",
   "hora_publicacion": "05:00",
   "semilla": "evangelio-diario",
-
   "intro": "{encabezado}Evangelio según san {libro}. {referencia_hablada}. {titulo}.",
   "cierre": "Hasta aquí la lectura de hoy.",
-
   "tts": {
     "proveedor": "openai",
     "edge_voz": "es-UY-MateoNeural",
@@ -25,5 +22,21 @@
     "openai_modelo": "gpt-4o-mini-tts",
     "openai_voz": "onyx",
     "openai_instrucciones": "Lee en español rioplatense, con tono sereno, pausado y reverente, como una lectura en voz alta en una capilla."
+  },
+  "reflexion": {
+    "activa": true,
+    "modelo": "claude-sonnet-5-5",
+    "min_palabras": 170,
+    "max_palabras": 230,
+    "estilo": "español rioplatense, con voseo, sencillo y cercano.",
+    "presentacion": "Una breve reflexión."
+  },
+  "musica": {
+    "activa": true,
+    "archivo": "assets/musica.mp3",
+    "volumen_entrada": 0.45,
+    "volumen_fondo": 0.1,
+    "segundos_entrada": 4,
+    "segundos_salida": 5
   }
 }

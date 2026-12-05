@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from agentes import narrador, publicador, selector
+from agentes import narrador, publicador, reflexion, selector
 
 RAIZ = Path(__file__).resolve().parent
 
@@ -51,10 +51,11 @@ def main() -> None:
         return
 
     mp3 = RAIZ / "docs" / "episodios" / f"{fecha.isoformat()}.mp3"
-    segundos = narrador.narrar(pasaje, config, mp3)
+    texto_reflexion = reflexion.generar(pasaje, config)
+    segundos = narrador.narrar(pasaje, config, mp3, texto_reflexion)
     print(f"[narrador]   {mp3.name}: {segundos / 60:.1f} min")
 
-    publicador.registrar(fecha, pasaje, mp3, segundos)
+    publicador.registrar(fecha, pasaje, mp3, segundos, texto_reflexion)
     feed = publicador.generar_feed(config)
     print(f"[publicador] feed actualizado: {feed.relative_to(RAIZ)}")
 

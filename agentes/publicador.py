@@ -25,7 +25,7 @@ def ya_publicado(fecha: date) -> bool:
     return any(e["fecha"] == fecha.isoformat() for e in cargar_registro())
 
 
-def registrar(fecha: date, pasaje, mp3: Path, segundos: float) -> None:
+def registrar(fecha: date, pasaje, mp3: Path, segundos: float, reflexion: str = None) -> None:
     episodios = [e for e in cargar_registro() if e["fecha"] != fecha.isoformat()]
     episodios.append({
         "fecha": fecha.isoformat(),
@@ -33,6 +33,7 @@ def registrar(fecha: date, pasaje, mp3: Path, segundos: float) -> None:
         "titulo": pasaje.titulo,
         "ocasion": pasaje.ocasion,
         "texto": pasaje.texto,
+        "reflexion": reflexion or "",
         "archivo": f"episodios/{mp3.name}",
         "bytes": mp3.stat().st_size,
         "segundos": round(segundos),
@@ -59,6 +60,8 @@ def generar_feed(config: dict) -> Path:
         if e.get("ocasion"):
             titulo = f"{e['ocasion']} · {titulo}"
         descripcion = f"{e['texto']}\n\n{e['referencia']} — Reina-Valera 1909 (dominio público)."
+        if e.get("reflexion"):
+            descripcion += f"\n\nReflexión (generada con inteligencia artificial):\n{e['reflexion']}"
         items.append(f"""    <item>
       <title>{escape(titulo)}</title>
       <description>{escape(descripcion)}</description>

@@ -19,7 +19,7 @@ Texto: **Reina-Valera 1909** (dominio público), con la ortografía modernizada 
 1. **Crear el repositorio** en GitHub (público, para que Pages sea gratis) y subir esta carpeta.
 2. **Editar `config.json`**: `autor`, `email` (Spotify envía ahí un código de verificación), `url_base` (`https://TU-USUARIO.github.io/NOMBRE-DEL-REPO`).
 3. **Voz**: por defecto usa **edge-tts**, que es gratis y no necesita clave (voz uruguaya `es-UY-MateoNeural`). Es un servicio no oficial de Microsoft y podría dejar de funcionar algún día. Para tener respaldo, cargá opcionalmente el secreto `OPENAI_API_KEY` (*Settings → Secrets and variables → Actions*): si edge-tts falla, el episodio se genera con OpenAI. También se puede usar Azure Speech con `"proveedor": "azure"` y el secreto `AZURE_SPEECH_KEY`.
-4. *(Sin paso extra: no hace falta ninguna cuenta de voz.)*
+4. **Reflexión (opcional)**: para que cada episodio incluya una reflexión breve generada con Claude, creá una clave en console.anthropic.com (con unos USD 5 de crédito alcanza para meses) y cargala como secreto `ANTHROPIC_API_KEY`. Sin clave, el episodio sale igual, sin reflexión.
 5. **Activar GitHub Pages**: *Settings → Pages → Deploy from a branch → main / docs*.
 6. **Generar el primer episodio**: *Actions → Episodio diario → Run workflow*. Comprobá que `https://…/feed.xml` abra en el navegador.
 7. **Dar de alta en Spotify**: en creators.spotify.com → *Add a new show → Find an existing show*, pegá la URL del `feed.xml` y confirmá con el código que llega al email. Desde ahí Spotify toma solo cada episodio nuevo.
@@ -56,6 +56,8 @@ Dentro de cada tiempo no se repite ningún pasaje. En el Tiempo Ordinario (unos 
 - **Pasajes disponibles**: `data/pericopas.txt` (libro | rango | título).
 - **Intro y cierre**: `config.json → intro / cierre`.
 - **Voz y ritmo**: `tts.edge_voz` (por ejemplo `es-UY-ValentinaNeural`, `es-AR-TomasNeural`), `tts.edge_velocidad`.
+- **Reflexión**: `config.json → reflexion` (largo, estilo, modelo, `"activa": false` para quitarla).
+- **Música**: `config.json → musica` (volúmenes, segundos de entrada y salida, `"activa": false` para quitarla). `assets/musica.mp3` es una pista ambiental original generada con `tools/generar_musica.py`; se puede reemplazar por cualquier pista libre de derechos (por ejemplo, de la biblioteca de audio de YouTube o de Pixabay Music) con el mismo nombre.
 - **Portada**: `docs/portada.jpg` (3000×3000). Se regenera con `tools/generar_portada.py`.
 
 ## Notas

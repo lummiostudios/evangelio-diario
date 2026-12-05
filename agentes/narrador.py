@@ -21,6 +21,16 @@ import requests
 MAX_CARACTERES = 3000  # por pedido al TTS
 
 
+def _suavizar(texto: str) -> str:
+    """La RV1909 usa muchos ':' y ';' que la voz convierte en pausas largas
+    y entrecortadas. Se pasan a comas, salvo los ':' que introducen un diálogo
+    (seguidos de mayúscula o de signo de pregunta/exclamación)."""
+    import re
+    texto = texto.replace(";", ",")
+    texto = re.sub(r":\s+(?![A-ZÁÉÍÓÚÑ¿¡])", ", ", texto)
+    return texto
+
+
 def _trozos(versiculos: list) -> list:
     """Agrupa versículos en bloques de hasta MAX_CARACTERES."""
     bloques, actual = [], ""
@@ -28,7 +38,7 @@ def _trozos(versiculos: list) -> list:
         if actual and len(actual) + len(texto) + 1 > MAX_CARACTERES:
             bloques.append(actual)
             actual = ""
-        actual = f"{actual} {texto}".strip()
+        actual = f"{actual} {_suavizar(texto)}".strip()
     if actual:
         bloques.append(actual)
     return bloques
@@ -107,7 +117,7 @@ def _silencio(segundos: float, destino: Path) -> None:
     )
 
 
-def narrar(pasaje, config: dict, destino: Path) -> float:
+def narrar(pasaje, config: dict, destino: Path, reflexion: str = None) -> float:
     """Genera el MP3 final en `destino`. Devuelve la duración en segundos."""
     cfg = config["tts"]
     principal = {"edge": _edge, "azure": _azure, "openai": _openai}[cfg["proveedor"]]
@@ -131,8 +141,11 @@ def narrar(pasaje, config: dict, destino: Path) -> float:
     )
     partes = [("voz", intro), ("pausa", 1.2)]
     partes += [("voz", t) for t in _trozos(pasaje.versiculos)]
+    if reflexion:
+        titulo_ref = (config.get("reflexion") or {}).get("presentacion", "Reflexión.")
+        partes += [("pausa", 2.0), ("voz", titulo_ref), ("pausa", 0.6), ("voz", reflexion)]
     if config.get("cierre"):
-        partes += [("pausa", 1.2), ("voz", config["cierre"])]
+        partes += [("pausa", 1.5), ("voz", config["cierre"])]
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -145,19 +158,66 @@ def narrar(pasaje, config: dict, destino: Path) -> float:
                 _silencio(valor, f)
             archivos.append(f)
 
-        # Unir todo y normalizar volumen: MP3 mono 64 kbps (ideal para voz)
+        # 1) Unir todas las partes de voz en un solo WAV
+        voz = tmp / "voz.wav"
         entradas = sum((["-i", str(f)] for f in archivos), [])
-        filtro = "".join(f"[{i}:a]" for i in range(len(archivos)))
-        filtro += f"concat=n={len(archivos)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+        filtro = "".join(f"[{i}:a]aresample=44100,aformat=channel_layouts=mono[a{i}];"
+                         for i in range(len(archivos)))
+        filtro += "".join(f"[a{i}]" for i in range(len(archivos)))
+        filtro += f"concat=n={len(archivos)}:v=0:a=1[out]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entradas,
+                        "-filter_complex", filtro, "-map", "[out]", str(voz)], check=True)
+
+        # 2) Mezclar con la música (si hay) y normalizar: MP3 mono 64 kbps
         destino.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", *entradas,
-             "-filter_complex", filtro, "-map", "[out]",
-             "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k",
-             str(destino)],
-            check=True,
-        )
+        salida = ["-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k", str(destino)]
+        musica = _ruta_musica(config)
+        if musica:
+            filtro, entradas = _mezcla_con_musica(voz, musica, config["musica"])
+        else:
+            entradas = ["-i", str(voz)]
+            filtro = "[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entradas,
+                        "-filter_complex", filtro, "-map", "[out]", *salida], check=True)
     return duracion(destino)
+
+
+def _ruta_musica(config: dict):
+    cfg = config.get("musica") or {}
+    if not cfg.get("activa", False):
+        return None
+    ruta = Path(__file__).resolve().parent.parent / cfg.get("archivo", "assets/musica.mp3")
+    if not ruta.exists():
+        print(f"[narrador]   No encuentro {ruta.name}: episodio sin música.")
+        return None
+    return ruta
+
+
+def _mezcla_con_musica(voz: Path, musica: Path, cfg: dict):
+    """La música entra sola unos segundos, baja mientras se habla
+    y vuelve a subir al final antes de desvanecerse."""
+    entrada = float(cfg.get("segundos_entrada", 4))
+    salida = float(cfg.get("segundos_salida", 5))
+    alto = float(cfg.get("volumen_entrada", 0.45))
+    bajo = float(cfg.get("volumen_fondo", 0.10))
+    d = duracion(voz)
+    total = entrada + d + salida
+    rampa = 1.5
+    vol = (f"if(lt(t,{entrada - rampa}),{alto},"
+           f"if(lt(t,{entrada}),{alto}-({alto}-{bajo})*(t-{entrada - rampa})/{rampa},"
+           f"if(lt(t,{entrada + d}),{bajo},"
+           f"if(lt(t,{entrada + d + rampa}),{bajo}+({alto}-{bajo})*(t-{entrada + d})/{rampa},{alto}))))")
+    filtro = (
+        f"[0:a]aformat=channel_layouts=mono,adelay={int(entrada * 1000)}:all=1,"
+        f"apad,atrim=0:{total:.3f}[v];"
+        f"[1:a]aresample=44100,aformat=channel_layouts=mono,atrim=0:{total:.3f},"
+        f"volume='{vol}':eval=frame,afade=t=in:d=1.5,"
+        f"afade=t=out:st={total - 3:.3f}:d=3[m];"
+        f"[v][m]amix=inputs=2:duration=first:normalize=0,"
+        f"loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+    )
+    entradas = ["-i", str(voz), "-stream_loop", "-1", "-i", str(musica)]
+    return filtro, entradas
 
 
 def duracion(mp3: Path) -> float:
