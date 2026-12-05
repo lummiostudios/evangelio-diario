@@ -16,7 +16,7 @@
   "cierre": "Hasta aquí la lectura de hoy.",
 
   "tts": {
-    "proveedor": "edge",
+    "proveedor": "openai",
     "edge_voz": "es-UY-MateoNeural",
     "edge_velocidad": "-5%",
     "azure_region": "eastus",
