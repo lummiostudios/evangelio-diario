@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Evangelio del día</title>
-    <link>https://TU-USUARIO.github.io/evangelio-diario/</link>
-    <atom:link href="https://TU-USUARIO.github.io/evangelio-diario/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>https://lummiostudios.github.io/evangelio-diario/</link>
+    <atom:link href="https://lummiostudios.github.io/evangelio-diario/feed.xml" rel="self" type="application/rss+xml"/>
     <language>es</language>
-    <description>Cada día, un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909 (dominio público). Narración con voz sintética.</description>
-    <itunes:summary>Cada día, un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909 (dominio público). Narración con voz sintética.</itunes:summary>
-    <itunes:author>TU NOMBRE</itunes:author>
+    <description>Empieza el día con un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909.</description>
+    <itunes:summary>Empieza el día con un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909.</itunes:summary>
+    <itunes:author>Por Lummio Studios: Esteban Martínez</itunes:author>
     <itunes:owner>
-      <itunes:name>TU NOMBRE</itunes:name>
-      <itunes:email>tu-email@ejemplo.com</itunes:email>
+      <itunes:name>Por Lummio Studios: Esteban Martínez</itunes:name>
+      <itunes:email>esmartinezb@gmail.com</itunes:email>
     </itunes:owner>
-    <itunes:image href="https://TU-USUARIO.github.io/evangelio-diario/portada.jpg"/>
-    <image><url>https://TU-USUARIO.github.io/evangelio-diario/portada.jpg</url><title>Evangelio del día</title><link>https://TU-USUARIO.github.io/evangelio-diario/</link></image>
+    <itunes:image href="https://lummiostudios.github.io/evangelio-diario/portada.jpg"/>
+    <image><url>https://lummiostudios.github.io/evangelio-diario/portada.jpg</url><title>Evangelio del día</title><link>https://lummiostudios.github.io/evangelio-diario/</link></image>
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Christianity"/>
     </itunes:category>
@@ -29,7 +29,7 @@ Lucas 12:49-59 — Reina-Valera 1909 (dominio público).</description>
 Lucas 12:49-59 — Reina-Valera 1909 (dominio público).</itunes:summary>
       <pubDate>Sat, 05 Dec 2026 05:00:00 -0300</pubDate>
       <guid isPermaLink="false">evangelio-2026-12-05</guid>
-      <enclosure url="https://TU-USUARIO.github.io/evangelio-diario/episodios/2026-12-05.mp3" length="704513" type="audio/mpeg"/>
+      <enclosure url="https://lummiostudios.github.io/evangelio-diario/episodios/2026-12-05.mp3" length="704513" type="audio/mpeg"/>
       <itunes:duration>00:01:28</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
