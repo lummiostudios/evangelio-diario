@@ -34,8 +34,8 @@
   "musica": {
     "activa": true,
     "archivo": "assets/musica.mp3",
-    "volumen_entrada": 0.45,
-    "volumen_fondo": 0.1,
+    "volumen_entrada": 0.3,
+    "volumen_fondo": 0.06,
     "segundos_entrada": 4,
     "segundos_salida": 5
   }
