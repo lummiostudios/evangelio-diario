@@ -1,0 +1,58 @@
+# Lecturas fijas para fiestas. Si dos coinciden el mismo día, gana la primera de la lista.
+# Cuándo | Libro | Rango | Nombre de la fiesta
+#   MM-DD          fecha fija (12-25 = Navidad)
+#   pascua+N       días desde el Domingo de Pascua (se calcula cada año)
+#   adviento+N     días desde el primer domingo de Adviento
+#   bautismo       domingo siguiente a la Epifanía (6 de enero)
+
+# --- Semana Santa y Pascua ---
+pascua-7  | MAT | 21:1-17     | Domingo de Ramos
+pascua-6  | JHN | 12:1-19     | Lunes Santo
+pascua-5  | JHN | 13:21-38    | Martes Santo
+pascua-4  | MAT | 26:1-16     | Miércoles Santo
+pascua-3  | JHN | 13:1-20     | Jueves Santo
+pascua-2  | JHN | 19:17-30    | Viernes Santo
+pascua-1  | JHN | 19:31-42    | Sábado Santo
+pascua+0  | JHN | 20:1-18     | Domingo de Pascua
+pascua+1  | MAT | 28:1-20     | Lunes de Pascua
+pascua+2  | LUK | 24:1-12     | Martes de Pascua
+pascua+3  | LUK | 24:13-35    | Miércoles de Pascua
+pascua+4  | MRK | 15:42-16:8  | Jueves de Pascua
+pascua+5  | JHN | 21:1-14     | Viernes de Pascua
+pascua+6  | MRK | 16:9-20     | Sábado de Pascua
+pascua+7  | JHN | 20:19-31    | Segundo domingo de Pascua
+pascua+39 | LUK | 24:36-53    | Ascensión del Señor
+pascua+49 | JHN | 14:15-31    | Pentecostés
+
+# --- Cuaresma ---
+pascua-46 | MAT | 6:16-34     | Miércoles de Ceniza
+pascua-42 | MAT | 4:1-11      | Primer domingo de Cuaresma
+pascua-35 | MAT | 17:1-13     | Segundo domingo de Cuaresma
+pascua-28 | JHN | 4:1-26      | Tercer domingo de Cuaresma
+pascua-21 | JHN | 9:1-23      | Cuarto domingo de Cuaresma
+pascua-14 | JHN | 11:28-57    | Quinto domingo de Cuaresma
+
+# --- Adviento y Navidad ---
+12-24      | LUK | 1:57-80    | Nochebuena
+12-25      | LUK | 2:1-20     | Navidad
+adviento+0  | MAT | 24:29-51  | Primer domingo de Adviento
+adviento+7  | MAT | 3:1-12    | Segundo domingo de Adviento
+adviento+14 | MAT | 11:1-19   | Tercer domingo de Adviento
+adviento+21 | MAT | 1:18-25   | Cuarto domingo de Adviento
+12-08      | LUK | 1:26-38    | Inmaculada Concepción
+12-26      | MAT | 10:16-33   | San Esteban, primer mártir
+12-27      | JHN | 21:15-25   | San Juan Evangelista
+12-28      | MAT | 2:13-23    | Santos Inocentes
+01-01      | JHN | 1:1-18     | Año Nuevo
+01-06      | MAT | 2:1-12     | Epifanía del Señor
+bautismo   | MAT | 3:13-17    | Bautismo del Señor
+
+# --- Resto del año ---
+02-02      | LUK | 2:21-40    | Presentación del Señor
+03-25      | LUK | 1:26-38    | Anunciación del Señor
+06-24      | LUK | 1:57-80    | Nacimiento de San Juan Bautista
+06-29      | MAT | 16:13-28   | San Pedro y San Pablo
+08-06      | MAT | 17:1-13    | Transfiguración del Señor
+08-15      | LUK | 1:39-56    | Asunción de la Virgen María
+11-01      | MAT | 5:1-12     | Todos los Santos
+11-02      | JHN | 11:1-27    | Fieles Difuntos

@@ -1,9 +1,9 @@
 {
   "titulo": "Evangelio del día",
-  "autor": "Por Lummio Studios: Esteban Martínez",
-  "email": "esmartinezb@gmail.com",
-  "descripcion": "Cada día, un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909 (dominio público).",
-  "url_base": "https://lummiostudios.github.io/evangelio-diario",
+  "autor": "TU NOMBRE",
+  "email": "tu-email@ejemplo.com",
+  "descripcion": "Cada día, un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909 (dominio público). Narración con voz sintética.",
+  "url_base": "https://TU-USUARIO.github.io/evangelio-diario",
   "idioma": "es",
   "categoria": "Religion & Spirituality",
   "subcategoria": "Christianity",

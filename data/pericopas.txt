@@ -1,0 +1,218 @@
+# Libro | Rango | Título
+# Rango: "cap:ver-ver" o "cap:ver-cap:ver". Se omiten las genealogías.
+MAT | 1:18-25 | El nacimiento de Jesús
+MAT | 2:1-12 | La visita de los magos
+MAT | 2:13-23 | La huida a Egipto y el regreso a Nazaret
+MAT | 3:1-12 | La predicación de Juan el Bautista
+MAT | 3:13-17 | El bautismo de Jesús
+MAT | 4:1-11 | Las tentaciones en el desierto
+MAT | 4:12-25 | Jesús comienza su ministerio en Galilea
+MAT | 5:1-12 | Las bienaventuranzas
+MAT | 5:13-20 | La sal de la tierra y la luz del mundo
+MAT | 5:21-37 | Jesús y la ley
+MAT | 5:38-48 | El amor a los enemigos
+MAT | 6:1-15 | La limosna, la oración y el Padre nuestro
+MAT | 6:16-34 | Tesoros en el cielo y confianza en Dios
+MAT | 7:1-12 | No juzguéis; pedid, buscad, llamad
+MAT | 7:13-29 | Los dos caminos y los dos cimientos
+MAT | 8:1-17 | El leproso, el siervo del centurión y la suegra de Pedro
+MAT | 8:18-34 | La tempestad calmada y los endemoniados gadarenos
+MAT | 9:1-13 | El paralítico y el llamamiento de Mateo
+MAT | 9:14-26 | La pregunta sobre el ayuno y la hija del principal
+MAT | 9:27-38 | La mies es mucha y los obreros pocos
+MAT | 10:1-15 | La misión de los doce
+MAT | 10:16-33 | Persecuciones anunciadas
+MAT | 10:34-42 | No paz, sino espada
+MAT | 11:1-19 | Jesús y Juan el Bautista
+MAT | 11:20-30 | Venid a mí todos los que estáis trabajados
+MAT | 12:1-21 | El Señor del sábado
+MAT | 12:22-37 | Jesús y Beelzebú
+MAT | 12:38-50 | La señal de Jonás y la familia de Jesús
+MAT | 13:1-23 | La parábola del sembrador
+MAT | 13:24-43 | El trigo y la cizaña
+MAT | 13:44-58 | El tesoro, la perla y la red
+MAT | 14:1-12 | La muerte de Juan el Bautista
+MAT | 14:13-21 | La alimentación de los cinco mil
+MAT | 14:22-36 | Jesús camina sobre el mar
+MAT | 15:1-20 | Lo que contamina al hombre
+MAT | 15:21-39 | La mujer cananea y los cuatro mil
+MAT | 16:1-12 | La levadura de los fariseos
+MAT | 16:13-28 | La confesión de Pedro
+MAT | 17:1-13 | La transfiguración
+MAT | 17:14-27 | El muchacho lunático y el tributo del templo
+MAT | 18:1-14 | El mayor en el reino y la oveja perdida
+MAT | 18:15-35 | El perdón y el siervo sin misericordia
+MAT | 19:1-15 | El matrimonio y los niños
+MAT | 19:16-30 | El joven rico
+MAT | 20:1-16 | Los obreros de la viña
+MAT | 20:17-34 | Los hijos de Zebedeo y los ciegos de Jericó
+MAT | 21:1-17 | La entrada en Jerusalén
+MAT | 21:18-32 | La higuera estéril y los dos hijos
+MAT | 21:33-46 | Los labradores malvados
+MAT | 22:1-14 | La fiesta de bodas
+MAT | 22:15-33 | El tributo al César y la resurrección
+MAT | 22:34-46 | El gran mandamiento
+MAT | 23:1-22 | Advertencias a los escribas y fariseos
+MAT | 23:23-39 | El lamento sobre Jerusalén
+MAT | 24:1-28 | Las señales del fin
+MAT | 24:29-51 | La venida del Hijo del hombre
+MAT | 25:1-13 | Las diez vírgenes
+MAT | 25:14-30 | Los talentos
+MAT | 25:31-46 | El juicio de las naciones
+MAT | 26:1-16 | La unción en Betania
+MAT | 26:17-35 | La última cena
+MAT | 26:36-56 | Getsemaní y el arresto
+MAT | 26:57-75 | Jesús ante el concilio y la negación de Pedro
+MAT | 27:1-26 | Jesús ante Pilato
+MAT | 27:27-44 | La crucifixión
+MAT | 27:45-66 | La muerte y la sepultura de Jesús
+MAT | 28:1-20 | La resurrección y la gran comisión
+MRK | 1:1-13 | Juan el Bautista, el bautismo y la tentación
+MRK | 1:14-28 | Los primeros discípulos
+MRK | 1:29-45 | Curaciones en Capernaum
+MRK | 2:1-12 | El paralítico bajado por el techo
+MRK | 2:13-28 | Leví, el ayuno y el sábado
+MRK | 3:1-19 | La elección de los doce
+MRK | 3:20-35 | La verdadera familia de Jesús
+MRK | 4:1-20 | La parábola del sembrador
+MRK | 4:21-41 | La semilla de mostaza y la tempestad calmada
+MRK | 5:1-20 | El endemoniado gadareno
+MRK | 5:21-43 | La hija de Jairo y la mujer enferma
+MRK | 6:1-13 | El rechazo en Nazaret y la misión de los doce
+MRK | 6:14-29 | La muerte de Juan el Bautista
+MRK | 6:30-44 | La alimentación de los cinco mil
+MRK | 6:45-56 | Jesús camina sobre el mar
+MRK | 7:1-23 | La tradición de los hombres
+MRK | 7:24-37 | La mujer sirofenicia y el sordomudo
+MRK | 8:1-21 | Los cuatro mil y la levadura de los fariseos
+MRK | 8:22-38 | El ciego de Betsaida y la confesión de Pedro
+MRK | 9:1-13 | La transfiguración
+MRK | 9:14-29 | El muchacho con un espíritu mudo
+MRK | 9:30-50 | ¿Quién es el mayor?
+MRK | 10:1-16 | El matrimonio y los niños
+MRK | 10:17-31 | El joven rico
+MRK | 10:32-52 | Santiago, Juan y el ciego Bartimeo
+MRK | 11:1-19 | La entrada en Jerusalén
+MRK | 11:20-33 | La fe y la autoridad de Jesús
+MRK | 12:1-17 | Los labradores malvados y el tributo al César
+MRK | 12:18-34 | La resurrección y el gran mandamiento
+MRK | 12:35-44 | La ofrenda de la viuda
+MRK | 13:1-23 | Las señales del fin
+MRK | 13:24-37 | Velad
+MRK | 14:1-11 | La unción en Betania
+MRK | 14:12-31 | La última cena
+MRK | 14:32-52 | Getsemaní y el arresto
+MRK | 14:53-72 | El concilio y la negación de Pedro
+MRK | 15:1-20 | Jesús ante Pilato
+MRK | 15:21-41 | La crucifixión y la muerte de Jesús
+MRK | 15:42-16:8 | La sepultura y la resurrección
+MRK | 16:9-20 | Las apariciones y la ascensión
+LUK | 1:1-25 | El anuncio del nacimiento de Juan
+LUK | 1:26-38 | La anunciación
+LUK | 1:39-56 | María visita a Elisabet
+LUK | 1:57-80 | El nacimiento de Juan el Bautista
+LUK | 2:1-20 | El nacimiento de Jesús y los pastores
+LUK | 2:21-40 | La presentación en el templo
+LUK | 2:41-52 | El niño Jesús en el templo
+LUK | 3:1-22 | La predicación de Juan y el bautismo de Jesús
+LUK | 4:1-13 | Las tentaciones en el desierto
+LUK | 4:14-30 | Jesús en la sinagoga de Nazaret
+LUK | 4:31-44 | Jesús en Capernaum
+LUK | 5:1-11 | La pesca milagrosa
+LUK | 5:12-26 | El leproso y el paralítico
+LUK | 5:27-39 | El llamamiento de Leví
+LUK | 6:1-16 | El sábado y la elección de los doce
+LUK | 6:17-36 | Bienaventuranzas y amor a los enemigos
+LUK | 6:37-49 | No juzguéis; el árbol y sus frutos
+LUK | 7:1-17 | El siervo del centurión y el hijo de la viuda de Naín
+LUK | 7:18-35 | Los mensajeros de Juan el Bautista
+LUK | 7:36-50 | La mujer que ungió los pies de Jesús
+LUK | 8:1-21 | La parábola del sembrador
+LUK | 8:22-39 | La tempestad calmada y el endemoniado gadareno
+LUK | 8:40-56 | La hija de Jairo y la mujer enferma
+LUK | 9:1-17 | La misión de los doce y los cinco mil
+LUK | 9:18-36 | La confesión de Pedro y la transfiguración
+LUK | 9:37-62 | El costo de seguir a Jesús
+LUK | 10:1-24 | La misión de los setenta
+LUK | 10:25-42 | El buen samaritano; Marta y María
+LUK | 11:1-13 | El Padre nuestro; pedid y se os dará
+LUK | 11:14-36 | Jesús y Beelzebú; la señal de Jonás
+LUK | 11:37-54 | Advertencias a los fariseos
+LUK | 12:1-21 | El rico insensato
+LUK | 12:22-48 | No os afanéis; estad preparados
+LUK | 12:49-59 | Las señales de los tiempos
+LUK | 13:1-21 | La higuera estéril y la mujer encorvada
+LUK | 13:22-35 | La puerta angosta
+LUK | 14:1-24 | La gran cena
+LUK | 14:25-35 | Lo que cuesta seguir a Jesús
+LUK | 15:1-10 | La oveja y la dracma perdidas
+LUK | 15:11-32 | El hijo pródigo
+LUK | 16:1-18 | El mayordomo infiel
+LUK | 16:19-31 | El rico y Lázaro
+LUK | 17:1-19 | Los diez leprosos
+LUK | 17:20-37 | La venida del reino
+LUK | 18:1-14 | La viuda insistente; el fariseo y el publicano
+LUK | 18:15-30 | Los niños y el joven rico
+LUK | 18:31-43 | El ciego de Jericó
+LUK | 19:1-10 | Zaqueo
+LUK | 19:11-27 | La parábola de las minas
+LUK | 19:28-48 | La entrada en Jerusalén
+LUK | 20:1-19 | Los labradores malvados
+LUK | 20:20-47 | El tributo al César y la resurrección
+LUK | 21:1-19 | La ofrenda de la viuda y las señales del fin
+LUK | 21:20-38 | La venida del Hijo del hombre
+LUK | 22:1-23 | La última cena
+LUK | 22:24-38 | ¿Quién es el mayor?
+LUK | 22:39-53 | Getsemaní y el arresto
+LUK | 22:54-71 | La negación de Pedro y el concilio
+LUK | 23:1-25 | Jesús ante Pilato y Herodes
+LUK | 23:26-43 | La crucifixión
+LUK | 23:44-56 | La muerte y la sepultura de Jesús
+LUK | 24:1-12 | El sepulcro vacío
+LUK | 24:13-35 | El camino de Emaús
+LUK | 24:36-53 | La aparición a los discípulos y la ascensión
+JHN | 1:1-18 | El Verbo hecho carne
+JHN | 1:19-34 | El testimonio de Juan el Bautista
+JHN | 1:35-51 | Los primeros discípulos
+JHN | 2:1-12 | Las bodas de Caná
+JHN | 2:13-25 | La purificación del templo
+JHN | 3:1-21 | Jesús y Nicodemo
+JHN | 3:22-36 | Es necesario que él crezca
+JHN | 4:1-26 | Jesús y la mujer samaritana
+JHN | 4:27-42 | Los samaritanos creen
+JHN | 4:43-54 | El hijo del oficial del rey
+JHN | 5:1-18 | El paralítico de Betesda
+JHN | 5:19-47 | La autoridad del Hijo
+JHN | 6:1-21 | Los cinco mil y Jesús sobre el mar
+JHN | 6:22-40 | Yo soy el pan de vida
+JHN | 6:41-71 | Palabras de vida eterna
+JHN | 7:1-24 | Jesús en la fiesta de los tabernáculos
+JHN | 7:25-52 | Ríos de agua viva
+JHN | 7:53-8:11 | La mujer adúltera
+JHN | 8:12-30 | Yo soy la luz del mundo
+JHN | 8:31-59 | La verdad os libertará
+JHN | 9:1-23 | El ciego de nacimiento
+JHN | 9:24-41 | Yo era ciego y ahora veo
+JHN | 10:1-21 | El buen pastor
+JHN | 10:22-42 | Yo y el Padre una cosa somos
+JHN | 11:1-27 | Yo soy la resurrección y la vida
+JHN | 11:28-57 | La resurrección de Lázaro
+JHN | 12:1-19 | La unción en Betania y la entrada en Jerusalén
+JHN | 12:20-50 | El grano de trigo
+JHN | 13:1-20 | Jesús lava los pies de sus discípulos
+JHN | 13:21-38 | El mandamiento nuevo
+JHN | 14:1-14 | Yo soy el camino, la verdad y la vida
+JHN | 14:15-31 | La promesa del Espíritu
+JHN | 15:1-17 | La vid verdadera
+JHN | 15:18-16:4 | El mundo os aborrecerá
+JHN | 16:5-24 | Vuestra tristeza se tornará en gozo
+JHN | 16:25-33 | Yo he vencido al mundo
+JHN | 17:1-26 | La oración de Jesús
+JHN | 18:1-27 | El arresto y la negación de Pedro
+JHN | 18:28-19:16 | Jesús ante Pilato
+JHN | 19:17-30 | La crucifixión
+JHN | 19:31-42 | La sepultura de Jesús
+JHN | 20:1-18 | La resurrección y María Magdalena
+JHN | 20:19-31 | Jesús se aparece a los discípulos; Tomás
+JHN | 21:1-14 | La pesca junto al mar de Tiberias
+JHN | 21:15-25 | Apacienta mis ovejas
