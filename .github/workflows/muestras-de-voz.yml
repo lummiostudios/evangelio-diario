@@ -3,6 +3,9 @@ name: Muestras de voz
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   muestras:
     runs-on: ubuntu-latest
@@ -19,7 +22,15 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python tools/muestras.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: muestras-de-voz
-          path: muestras/
+      - name: Guardar muestras en la rama "muestras"
+        run: |
+          cp -r muestras /tmp/muestras
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan muestras
+          git rm -rq --cached .
+          git clean -fdxq
+          cp /tmp/muestras/*.mp3 .
+          git add *.mp3
+          git commit -qm "Muestras de voz"
+          git push -f origin muestras
