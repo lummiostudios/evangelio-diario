@@ -26,7 +26,14 @@ def ya_publicado(fecha: date) -> bool:
 
 
 def registrar(fecha: date, pasaje, mp3: Path, segundos: float, reflexion: str = None) -> None:
-    episodios = [e for e in cargar_registro() if e["fecha"] != fecha.isoformat()]
+    episodios = []
+    for e in cargar_registro():
+        if e["fecha"] == fecha.isoformat():
+            viejo = DOCS / e["archivo"]
+            if viejo.exists() and viejo != mp3:
+                viejo.unlink()
+        else:
+            episodios.append(e)
     episodios.append({
         "fecha": fecha.isoformat(),
         "referencia": pasaje.referencia,
@@ -67,7 +74,7 @@ def generar_feed(config: dict) -> Path:
       <description>{escape(descripcion)}</description>
       <itunes:summary>{escape(descripcion)}</itunes:summary>
       <pubDate>{format_datetime(pub)}</pubDate>
-      <guid isPermaLink="false">evangelio-{e['fecha']}</guid>
+      <guid isPermaLink="false">evangelio-{Path(e['archivo']).stem}</guid>
       <enclosure url="{base}/{e['archivo']}" length="{e['bytes']}" type="audio/mpeg"/>
       <itunes:duration>{_hms(e['segundos'])}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>

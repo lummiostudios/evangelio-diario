@@ -7,6 +7,7 @@ Uso:
     python main.py --proximos 7         # lista los pasajes de los próximos días
 """
 import argparse
+import time
 import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -50,7 +51,13 @@ def main() -> None:
         print("[publicador] El episodio ya existía; feed regenerado con el config actual.")
         return
 
-    mp3 = RAIZ / "docs" / "episodios" / f"{fecha.isoformat()}.mp3"
+    # Si se regenera un episodio, se usa otro nombre de archivo (y otro guid):
+    # Spotify guarda en caché el audio de cada episodio y no lo vuelve a bajar.
+    carpeta = RAIZ / "docs" / "episodios"
+    if publicador.ya_publicado(fecha):
+        mp3 = carpeta / f"{fecha.isoformat()}-{int(time.time())}.mp3"
+    else:
+        mp3 = carpeta / f"{fecha.isoformat()}.mp3"
     texto_reflexion = reflexion.generar(pasaje, config)
     segundos = narrador.narrar(pasaje, config, mp3, texto_reflexion)
     print(f"[narrador]   {mp3.name}: {segundos / 60:.1f} min")
