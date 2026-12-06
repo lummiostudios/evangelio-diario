@@ -117,6 +117,12 @@ def _silencio(segundos: float, destino: Path) -> None:
     )
 
 
+def cfg_para(cfg: dict, modo: str) -> dict:
+    """Instrucciones de voz distintas para la lectura y para la reflexión."""
+    instrucciones = cfg.get(f"openai_instrucciones_{modo}") or cfg.get("openai_instrucciones", "")
+    return dict(cfg, openai_instrucciones=instrucciones)
+
+
 def narrar(pasaje, config: dict, destino: Path, reflexion: str = None) -> float:
     """Genera el MP3 final en `destino`. Devuelve la duración en segundos."""
     cfg = config["tts"]
@@ -143,17 +149,17 @@ def narrar(pasaje, config: dict, destino: Path, reflexion: str = None) -> float:
     partes += [("voz", t) for t in _trozos(pasaje.versiculos)]
     if reflexion:
         titulo_ref = (config.get("reflexion") or {}).get("presentacion", "Reflexión.")
-        partes += [("pausa", 2.0), ("voz", titulo_ref), ("pausa", 0.6), ("voz", reflexion)]
+        partes += [("pausa", 2.0), ("voz_ref", titulo_ref), ("pausa", 0.6), ("voz_ref", reflexion)]
     if config.get("cierre"):
-        partes += [("pausa", 1.5), ("voz", config["cierre"])]
+        partes += [("pausa", 1.5), ("voz_ref", config["cierre"])]
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         archivos = []
         for i, (tipo, valor) in enumerate(partes):
             f = tmp / f"{i:03d}.mp3"
-            if tipo == "voz":
-                sintetizar(valor, cfg, f)
+            if tipo.startswith("voz"):
+                sintetizar(valor, cfg_para(cfg, "reflexion" if tipo == "voz_ref" else "lectura"), f)
             else:
                 _silencio(valor, f)
             archivos.append(f)
