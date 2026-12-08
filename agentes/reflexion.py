@@ -68,7 +68,15 @@ def _llamar_claude(clave: str, modelo: str, sistema: str, pedido: str, max_token
         timeout=180,
     )
     r.raise_for_status()
-    return "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
+    datos = r.json()
+    texto = "".join(b.get("text", "") for b in datos["content"] if b.get("type") == "text").strip()
+    tipos = [b.get("type") for b in datos["content"]]
+    print(f"[reflexion]  modelo={datos.get('model')} fin={datos.get('stop_reason')} bloques={tipos} "
+          f"tokens_salida={datos.get('usage', {}).get('output_tokens')}")
+    # Si la respuesta se cortó por largo, no sirve: se pide de nuevo
+    if datos.get("stop_reason") == "max_tokens" or not texto:
+        raise RuntimeError(f"respuesta incompleta (stop_reason={datos.get('stop_reason')})")
+    return texto
 
 
 def _parsear_dialogo(texto: str) -> list:
@@ -97,14 +105,19 @@ def _dialogo(pasaje, config: dict, clave: str):
         estilo=cfg.get("estilo", "español rioplatense, con voseo, sencillo y cercano."),
     )
     for intento in range(2):
-        texto = _llamar_claude(clave, cfg.get("modelo", "claude-sonnet-5-5"), sistema, pedido, 2048)
+        try:
+            texto = _llamar_claude(clave, cfg.get("modelo", "claude-sonnet-5-5"), sistema, pedido, 16000)
+        except Exception as e:
+            print(f"[reflexion]  {e} (intento {intento + 1}).")
+            continue
         turnos = _parsear_dialogo(texto)
         hablantes = {h for h, _ in turnos}
         if len(turnos) >= 6 and hablantes == {"A", "B"}:
             palabras = sum(len(t.split()) for _, t in turnos)
             print(f"[reflexion]  Diálogo de domingo: {len(turnos)} intervenciones, {palabras} palabras.")
             return turnos
-        print(f"[reflexion]  El diálogo no vino en el formato esperado (intento {intento + 1}).")
+        print(f"[reflexion]  El diálogo no vino en el formato esperado (intento {intento + 1}). "
+              f"Comienzo: {texto[:300]!r}")
     return None
 
 
@@ -143,30 +156,20 @@ def generar(pasaje, config: dict, fecha=None):
     pedido = (f"Momento del año litúrgico: {contexto}.\n"
               f"Pasaje: {pasaje.referencia} ({pasaje.titulo}), Reina-Valera 1909.\n\n"
               f"{pasaje.texto}")
-    try:
-        r = requests.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={
-                "x-api-key": clave,
-                "anthropic-version": "2023-06-01",
-                "content-type": "application/json",
-            },
-            json={
-                "model": cfg.get("modelo", "claude-sonnet-5-5"),
-                "max_tokens": 1024,
-                "system": INSTRUCCIONES.format(
-                    min_palabras=cfg.get("min_palabras", 170),
-                    max_palabras=cfg.get("max_palabras", 230),
-                    estilo=cfg.get("estilo", "español rioplatense, con voseo, sencillo y cercano."),
-                ),
-                "messages": [{"role": "user", "content": pedido}],
-            },
-            timeout=120,
-        )
-        r.raise_for_status()
-        texto = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
-    except Exception as e:
-        print(f"[reflexion]  No se pudo generar ({e}); episodio sin reflexión.")
+    sistema = INSTRUCCIONES.format(
+        min_palabras=cfg.get("min_palabras", 170),
+        max_palabras=cfg.get("max_palabras", 230),
+        estilo=cfg.get("estilo", "español rioplatense, con voseo, sencillo y cercano."),
+    )
+    texto = None
+    for intento in range(2):
+        try:
+            texto = _llamar_claude(clave, cfg.get("modelo", "claude-sonnet-5-5"), sistema, pedido, 8000)
+            break
+        except Exception as e:
+            print(f"[reflexion]  No se pudo generar ({e}) (intento {intento + 1}).")
+    if not texto:
+        print("[reflexion]  Episodio sin reflexión.")
         return None
 
     # Limpieza por si viene algún formato markdown
