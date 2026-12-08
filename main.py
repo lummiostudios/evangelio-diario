@@ -25,6 +25,8 @@ def main() -> None:
     p.add_argument("--solo-texto", action="store_true")
     p.add_argument("--proximos", type=int, default=0)
     p.add_argument("--forzar", action="store_true", help="regenerar aunque ya exista")
+    p.add_argument("--prueba", action="store_true",
+                   help="genera el audio en muestras/ sin publicarlo ni tocar el feed")
     args = p.parse_args()
 
     hoy = datetime.now(ZoneInfo(config["zona_horaria"])).date()
@@ -46,6 +48,15 @@ def main() -> None:
         print("\n" + pasaje.texto)
         return
 
+    if args.prueba:
+        destino = RAIZ / "muestras" / f"prueba-{fecha.isoformat()}.mp3"
+        texto_reflexion = reflexion.generar(pasaje, config, fecha)
+        segundos = narrador.narrar(pasaje, config, destino, texto_reflexion)
+        (RAIZ / "muestras" / f"prueba-{fecha.isoformat()}.txt").write_text(
+            reflexion.como_texto(texto_reflexion), encoding="utf-8")
+        print(f"[prueba]     {destino.name}: {segundos / 60:.1f} min (no se publicó)")
+        return
+
     if publicador.ya_publicado(fecha) and not args.forzar:
         publicador.generar_feed(config)
         print("[publicador] El episodio ya existía; feed regenerado con el config actual.")
@@ -58,7 +69,7 @@ def main() -> None:
         mp3 = carpeta / f"{fecha.isoformat()}-{int(time.time())}.mp3"
     else:
         mp3 = carpeta / f"{fecha.isoformat()}.mp3"
-    texto_reflexion = reflexion.generar(pasaje, config)
+    texto_reflexion = reflexion.generar(pasaje, config, fecha)
     segundos = narrador.narrar(pasaje, config, mp3, texto_reflexion)
     print(f"[narrador]   {mp3.name}: {segundos / 60:.1f} min")
 

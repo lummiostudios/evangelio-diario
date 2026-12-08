@@ -29,8 +29,100 @@ Reglas:
 - Devolvé únicamente el texto de la reflexión."""
 
 
-def generar(pasaje, config: dict):
-    """Devuelve el texto de la reflexión, o None si no se pudo generar."""
+INSTRUCCIONES_DIALOGO = """Preparás la reflexión especial de los domingos de un podcast que lee un pasaje de los evangelios cada mañana.
+Es una conversación breve entre dos personas, A y B, que se escucha inmediatamente después de la lectura, con voces sintéticas.
+
+Escribí un diálogo de {min_palabras} a {max_palabras} palabras en total, de 10 a 16 intervenciones, que:
+- arranque directo en el pasaje, con algo concreto que llama la atención del texto,
+- explore una sola idea central, fiel al texto, con el contexto necesario para entenderlo,
+- la baje a la vida cotidiana con uno o dos ejemplos concretos y sencillos,
+- termine con una pregunta para que el oyente la medite durante el día.
+
+Los personajes: A conoce bien los evangelios, pero no da clase; B pone las preguntas, dudas y objeciones que tendría cualquier oyente, y también aporta ideas propias desde su experiencia. Los dos piensan juntos; nadie sermonea al otro.
+Estilo: {estilo}
+Reglas:
+- Formato estricto: cada intervención en una línea nueva que empieza con "A:" o "B:". Nada más fuera de esas líneas.
+- Cada intervención, de una a cuatro oraciones. Que se respondan de verdad: retomar lo que dijo el otro, no turnarse monólogos.
+- Prohibido el relleno: nada de "¡Qué interesante!", "¡Totalmente!", "¡Exacto!", "¡Qué lindo lo que decís!", risas ni saludos.
+- No se llaman por nombre ni se presentan.
+- Solo texto para leer en voz alta: sin emojis, acotaciones entre paréntesis, viñetas ni abreviaturas.
+- Tono cálido, sereno y respetuoso de las distintas tradiciones cristianas; evitá temas polémicos.
+- No inventes datos históricos; si no estás seguro de algo, no lo digas.
+- No vuelvas a leer el pasaje completo; podés citar frases cortas."""
+
+
+def _llamar_claude(clave: str, modelo: str, sistema: str, pedido: str, max_tokens: int) -> str:
+    r = requests.post(
+        "https://api.anthropic.com/v1/messages",
+        headers={
+            "x-api-key": clave,
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json",
+        },
+        json={
+            "model": modelo,
+            "max_tokens": max_tokens,
+            "system": sistema,
+            "messages": [{"role": "user", "content": pedido}],
+        },
+        timeout=180,
+    )
+    r.raise_for_status()
+    return "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
+
+
+def _parsear_dialogo(texto: str) -> list:
+    turnos = []
+    for linea in texto.splitlines():
+        m = re.match(r"^\s*\**\s*([AB])\s*\**\s*:\s*(.+)$", linea)
+        if m:
+            frase = re.sub(r"\([^)]*\)", "", m.group(2))
+            frase = re.sub(r"[*_#>`]", "", frase)
+            frase = re.sub(r"\s+", " ", frase).strip()
+            if frase:
+                turnos.append((m.group(1), frase))
+    return turnos
+
+
+def _dialogo(pasaje, config: dict, clave: str):
+    cfg = config["reflexion"]
+    dom = cfg.get("domingo") or {}
+    contexto = pasaje.ocasion or pasaje.tiempo or "Tiempo Ordinario"
+    pedido = (f"Momento del año litúrgico: {contexto}.\n"
+              f"Pasaje: {pasaje.referencia} ({pasaje.titulo}), Reina-Valera 1909.\n\n"
+              f"{pasaje.texto}")
+    sistema = INSTRUCCIONES_DIALOGO.format(
+        min_palabras=dom.get("min_palabras", 320),
+        max_palabras=dom.get("max_palabras", 420),
+        estilo=cfg.get("estilo", "español rioplatense, con voseo, sencillo y cercano."),
+    )
+    for intento in range(2):
+        texto = _llamar_claude(clave, cfg.get("modelo", "claude-sonnet-5-5"), sistema, pedido, 2048)
+        turnos = _parsear_dialogo(texto)
+        hablantes = {h for h, _ in turnos}
+        if len(turnos) >= 6 and hablantes == {"A", "B"}:
+            palabras = sum(len(t.split()) for _, t in turnos)
+            print(f"[reflexion]  Diálogo de domingo: {len(turnos)} intervenciones, {palabras} palabras.")
+            return turnos
+        print(f"[reflexion]  El diálogo no vino en el formato esperado (intento {intento + 1}).")
+    return None
+
+
+def como_texto(reflexion) -> str:
+    """Versión escrita de la reflexión (para la descripción del episodio)."""
+    if isinstance(reflexion, list):
+        return "\n".join(f"{'Voz 1' if h == 'A' else 'Voz 2'}: {t}" for h, t in reflexion)
+    return reflexion or ""
+
+
+def es_domingo_especial(fecha, config: dict) -> bool:
+    dom = (config.get("reflexion") or {}).get("domingo") or {}
+    return bool(fecha and dom.get("activa", False) and fecha.weekday() == 6)
+
+
+def generar(pasaje, config: dict, fecha=None):
+    """Devuelve la reflexión: un texto (días de semana), una lista de turnos
+    [("A", texto), ("B", texto), ...] (domingos), o None si no se pudo generar."""
     cfg = config.get("reflexion") or {}
     if not cfg.get("activa", False):
         return None
@@ -38,6 +130,14 @@ def generar(pasaje, config: dict):
     if not clave:
         print("[reflexion]  Sin ANTHROPIC_API_KEY: episodio sin reflexión.")
         return None
+
+    if es_domingo_especial(fecha, config):
+        try:
+            turnos = _dialogo(pasaje, config, clave)
+            if turnos:
+                return turnos
+        except Exception as e:
+            print(f"[reflexion]  Falló el diálogo de domingo ({e}); uso la reflexión breve.")
 
     contexto = pasaje.ocasion or pasaje.tiempo or "Tiempo Ordinario"
     pedido = (f"Momento del año litúrgico: {contexto}.\n"

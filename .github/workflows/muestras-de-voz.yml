@@ -2,6 +2,10 @@ name: Muestras de voz
 
 on:
   workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD para generar un episodio de prueba (vacío = muestras de voces)"
+        required: false
 
 permissions:
   contents: write
@@ -21,7 +25,14 @@ jobs:
       - name: Generar muestras
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python tools/muestras.py
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FECHA: ${{ github.event.inputs.fecha }}
+        run: |
+          if [ -n "$FECHA" ]; then
+            python main.py --fecha "$FECHA" --prueba
+          else
+            python tools/muestras.py
+          fi
       - name: Guardar muestras en la rama "muestras"
         run: |
           cp -r muestras /tmp/muestras
@@ -30,7 +41,7 @@ jobs:
           git checkout --orphan muestras
           git rm -rq --cached .
           git clean -fdxq
-          cp /tmp/muestras/*.mp3 .
-          git add *.mp3
+          cp /tmp/muestras/* .
+          git add -A
           git commit -qm "Muestras de voz"
           git push -f origin muestras

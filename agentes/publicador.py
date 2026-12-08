@@ -11,6 +11,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo
 
+from agentes.reflexion import como_texto as reflexion_texto
+
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 REGISTRO = DOCS / "episodios.json"
 
@@ -40,7 +42,8 @@ def registrar(fecha: date, pasaje, mp3: Path, segundos: float, reflexion: str = 
         "titulo": pasaje.titulo,
         "ocasion": pasaje.ocasion,
         "texto": pasaje.texto,
-        "reflexion": reflexion or "",
+        "reflexion": reflexion_texto(reflexion),
+        "reflexion_conversada": isinstance(reflexion, list),
         "archivo": f"episodios/{mp3.name}",
         "bytes": mp3.stat().st_size,
         "segundos": round(segundos),
@@ -68,7 +71,11 @@ def generar_feed(config: dict) -> Path:
             titulo = f"{e['ocasion']} · {titulo}"
         descripcion = f"{e['texto']}\n\n{e['referencia']} — Reina-Valera 1909 (dominio público)."
         if e.get("reflexion"):
-            descripcion += f"\n\nReflexión (generada con inteligencia artificial):\n{e['reflexion']}"
+            if e.get("reflexion_conversada"):
+                rotulo = "Reflexión conversada (diálogo y voces generados con inteligencia artificial)"
+            else:
+                rotulo = "Reflexión (generada con inteligencia artificial)"
+            descripcion += f"\n\n{rotulo}:\n{e['reflexion']}"
         items.append(f"""    <item>
       <title>{escape(titulo)}</title>
       <description>{escape(descripcion)}</description>
