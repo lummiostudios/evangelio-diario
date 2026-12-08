@@ -20,8 +20,9 @@
     "azure_voz": "es-UY-MateoNeural",
     "azure_velocidad": "-5%",
     "openai_modelo": "gpt-4o-mini-tts",
-    "openai_voz": "onyx",
-    "openai_instrucciones": "Lee en español rioplatense, con tono sereno, pausado y reverente, como una lectura en voz alta en una capilla."
+    "openai_voz": "ash",
+    "openai_instrucciones_lectura": "Leé este pasaje del evangelio como un buen narrador que cuenta una historia que conoce y ama. Usá variación natural de tono y de ritmo: la narración fluida y clara; en los diálogos, la intención de cada personaje (una pregunta suena a pregunta, una sorpresa a sorpresa, una respuesta firme a firmeza). Hacé una pausa breve antes de las frases importantes y enfatizalas. Cálido y expresivo, con acento rioplatense, sin teatralizar ni exagerar y sin tono de sermón.",
+    "openai_instrucciones_reflexion": "Hablá como una persona cercana que comparte una reflexión con un amigo a primera hora de la mañana: cálido, natural y conversado, con una leve sonrisa en la voz cuando corresponde. Ritmo tranquilo pero vivo, con pausas naturales. La pregunta final, más despacio, invitando a pensar. Acento rioplatense."
   },
   "reflexion": {
     "activa": true,

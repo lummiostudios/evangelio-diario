@@ -18,7 +18,33 @@ from xml.sax.saxutils import escape
 
 import requests
 
-MAX_CARACTERES = 3000  # por pedido al TTS
+MAX_CARACTERES = 3000  # bloque de lectura
+LIMITE_POR_PEDIDO = 900  # textos más cortos por pedido = menos omisiones del modelo de voz
+CARACTERES_POR_SEG_MAX = 24  # más rápido que esto = el modelo se salteó texto
+
+
+def _partir(texto: str, limite: int) -> list:
+    """Divide un texto largo en trozos de hasta `limite` caracteres, cortando
+    entre oraciones (o entre frases separadas por coma si no queda otra)."""
+    import re
+    if len(texto) <= limite:
+        return [texto]
+    oraciones = re.split(r"(?<=[.!?])\s+", texto)
+    piezas = []
+    for o in oraciones:
+        if len(o) <= limite:
+            piezas.append(o)
+        else:
+            piezas += re.split(r"(?<=,)\s+", o)
+    trozos, actual = [], ""
+    for p in piezas:
+        if actual and len(actual) + len(p) + 1 > limite:
+            trozos.append(actual)
+            actual = ""
+        actual = f"{actual} {p}".strip()
+    if actual:
+        trozos.append(actual)
+    return trozos
 
 
 def _suavizar(texto: str) -> str:
@@ -128,7 +154,7 @@ def narrar(pasaje, config: dict, destino: Path, reflexion: str = None) -> float:
     cfg = config["tts"]
     principal = {"edge": _edge, "azure": _azure, "openai": _openai}[cfg["proveedor"]]
 
-    def sintetizar(texto, cfg, destino):
+    def _una_vez(texto, cfg, destino):
         try:
             principal(texto, cfg, destino)
         except Exception as e:
@@ -137,6 +163,34 @@ def narrar(pasaje, config: dict, destino: Path, reflexion: str = None) -> float:
                 _openai(texto, cfg, destino)
             else:
                 raise
+
+    def _verificado(texto, cfg, destino):
+        """Los modelos de voz a veces se saltean partes de un texto. Si el audio
+        dura mucho menos de lo esperable para su largo, se vuelve a generar."""
+        minimo = len(texto) / CARACTERES_POR_SEG_MAX
+        for intento in range(1, 4):
+            _una_vez(texto, cfg, destino)
+            seg = duracion(destino)
+            if len(texto) < 150 or seg >= minimo:
+                return
+            print(f"[narrador]   audio sospechosamente corto ({seg:.0f}s para {len(texto)} "
+                  f"caracteres, intento {intento}); se regenera")
+        print("[narrador]   AVISO: el audio sigue corto tras 3 intentos; se usa igual")
+
+    def sintetizar(texto, cfg, destino):
+        partes = _partir(texto, LIMITE_POR_PEDIDO)
+        if len(partes) == 1:
+            _verificado(texto, cfg, destino)
+            return
+        trozos = []
+        for k, p in enumerate(partes):
+            t = destino.with_name(f"{destino.stem}_{k}.mp3")
+            _verificado(p, cfg, t)
+            trozos.append(t)
+        lista = destino.with_name(f"{destino.stem}_lista.txt")
+        lista.write_text("".join(f"file '{t}'\n" for t in trozos))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                        "-i", str(lista), "-c", "copy", str(destino)], check=True)
 
     encabezado = pasaje.ocasion or pasaje.tiempo
     intro = config["intro"].format(
