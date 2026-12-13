@@ -21,9 +21,11 @@
     "azure_velocidad": "-5%",
     "openai_modelo": "gpt-4o-mini-tts",
     "openai_voz": "ash",
-    "openai_instrucciones_lectura": "Leé este pasaje del evangelio como un buen narrador que cuenta una historia que conoce y ama. Usá variación natural de tono y de ritmo: la narración fluida y clara; en los diálogos, la intención de cada personaje (una pregunta suena a pregunta, una sorpresa a sorpresa, una respuesta firme a firmeza). Hacé una pausa breve antes de las frases importantes y enfatizalas. Cálido y expresivo, con acento rioplatense, sin teatralizar ni exagerar y sin tono de sermón.",
-    "openai_instrucciones_reflexion": "Hablá como una persona cercana que comparte una reflexión con un amigo a primera hora de la mañana: cálido, natural y conversado, con una leve sonrisa en la voz cuando corresponde. Ritmo tranquilo pero vivo, con pausas naturales. La pregunta final, más despacio, invitando a pensar. Acento rioplatense.",
-    "openai_instrucciones_dialogo": "Estás en una conversación tranquila y cercana con otra persona sobre el evangelio del día. Hablá con naturalidad, como en una charla real: respondé a lo que acaba de decir el otro, con variación de tono, curiosidad en las preguntas y calidez en las respuestas. Ritmo sereno pero vivo. Acento rioplatense. Sin teatralizar."
+    "openai_instrucciones_lectura": "Leé este pasaje del evangelio como un buen locutor de radio que lo cuenta con naturalidad: ritmo ágil y fluido, el de una lectura en voz alta bien hecha, sin arrastrar las palabras ni hacer pausas largas. Variá la entonación según el sentido: la narración, clara y con movimiento; los diálogos, con la intención de cada personaje. Expresivo pero sobrio: sin teatralizar, sin tono de sermón y sin solemnidad. Acento rioplatense suave.",
+    "openai_instrucciones_reflexion": "Hablá con naturalidad, como alguien que le comenta algo a un amigo: ritmo de conversación normal, ágil, sin pausas largas ni hablar despacio. Cálido, con variación de tono y una leve sonrisa en la voz. Acento rioplatense.",
+    "openai_instrucciones_dialogo": "Estás en una charla real y fluida con otra persona: respondé enseguida y con naturalidad a lo que acaba de decir, a ritmo de conversación normal, sin pausas largas ni lentitud. Variá el tono: curiosidad en las preguntas, convicción en las afirmaciones. Cálido y espontáneo, sin teatralizar. Acento rioplatense.",
+    "limite_por_pedido": 2000,
+    "recortar_silencios": true
   },
   "reflexion": {
     "activa": true,
@@ -56,5 +58,13 @@
     "volumen_fondo": 0.06,
     "segundos_entrada": 4,
     "segundos_salida": 5
+  },
+  "pausas": {
+    "tras_intro": 0.8,
+    "antes_reflexion": 1.2,
+    "tras_presentacion": 0.4,
+    "entre_turnos": 0.15,
+    "antes_cierre": 1.0,
+    "entre_partes": 0.2
   }
 }
