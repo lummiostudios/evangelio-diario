@@ -20,6 +20,17 @@ import requests
 
 MAX_CARACTERES = 3000  # bloque de lectura
 LIMITE_POR_PEDIDO = 900  # textos más cortos por pedido = menos omisiones del modelo de voz
+# Pausas (segundos). Se pueden cambiar en config.json -> "pausas".
+PAUSAS_POR_DEFECTO = {
+    "tras_intro": 1.2,
+    "antes_reflexion": 2.0,
+    "tras_presentacion": 0.6,
+    "entre_turnos": 0.35,
+    "antes_cierre": 1.5,
+    "entre_partes": 0.0,
+}
+RECORTE = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse,"
+           "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
 CARACTERES_POR_SEG_MAX = 24  # más rápido que esto = el modelo se salteó texto
 
 
@@ -181,20 +192,34 @@ def narrar(pasaje, config: dict, destino: Path, reflexion=None) -> float:
                   f"caracteres, intento {intento}); se regenera")
         print("[narrador]   AVISO: el audio sigue corto tras 3 intentos; se usa igual")
 
+    pausas = {**PAUSAS_POR_DEFECTO, **(config.get("pausas") or {})}
+
     def sintetizar(texto, cfg, destino):
-        partes = _partir(texto, LIMITE_POR_PEDIDO)
-        if len(partes) == 1:
-            _verificado(texto, cfg, destino)
-            return
-        trozos = []
+        """Genera `destino` (WAV). Si el texto es largo lo pide en partes y las une;
+        opcionalmente recorta el silencio que el modelo deja al inicio y al final
+        de cada parte, para que no queden huecos en las costuras."""
+        partes = _partir(texto, int(cfg.get("limite_por_pedido", LIMITE_POR_PEDIDO)))
+        clips = []
         for k, p in enumerate(partes):
             t = destino.with_name(f"{destino.stem}_{k}.mp3")
             _verificado(p, cfg, t)
-            trozos.append(t)
-        lista = destino.with_name(f"{destino.stem}_lista.txt")
-        lista.write_text("".join(f"file '{t}'\n" for t in trozos))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                        "-i", str(lista), "-c", "copy", str(destino)], check=True)
+            clips.append(t)
+        recortar = cfg.get("recortar_silencios", False)
+        entre = float(pausas["entre_partes"])
+        entradas = sum((["-i", str(c)] for c in clips), [])
+        filtro, etiquetas = "", []
+        for k in range(len(clips)):
+            filtro += f"[{k}:a]aresample=44100,aformat=channel_layouts=mono"
+            if recortar:
+                filtro += "," + RECORTE
+            filtro += f"[c{k}];"
+            if k and entre > 0:
+                filtro += f"aevalsrc=0:s=44100:d={entre}[p{k}];"
+                etiquetas.append(f"[p{k}]")
+            etiquetas.append(f"[c{k}]")
+        filtro += "".join(etiquetas) + f"concat=n={len(etiquetas)}:v=0:a=1[out]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entradas,
+                        "-filter_complex", filtro, "-map", "[out]", str(destino)], check=True)
 
     encabezado = pasaje.ocasion or pasaje.tiempo
     intro = config["intro"].format(
@@ -205,26 +230,28 @@ def narrar(pasaje, config: dict, destino: Path, reflexion=None) -> float:
     )
     cfg_ref = config.get("reflexion") or {}
     voces = (cfg_ref.get("domingo") or {}).get("voces", {})
-    partes = [("voz", intro), ("pausa", 1.2)]
+    partes = [("voz", intro), ("pausa", pausas["tras_intro"])]
     partes += [("voz", t) for t in _trozos(pasaje.versiculos)]
     if isinstance(reflexion, list):
         titulo_ref = (cfg_ref.get("domingo") or {}).get("presentacion", "Conversamos sobre el evangelio de hoy.")
-        partes += [("pausa", 2.0), ("voz_ref", titulo_ref), ("pausa", 0.8)]
+        partes += [("pausa", pausas["antes_reflexion"]), ("voz_ref", titulo_ref),
+                   ("pausa", pausas["tras_presentacion"])]
         for k, (hablante, texto) in enumerate(reflexion):
             if k:
-                partes.append(("pausa", 0.35))
+                partes.append(("pausa", pausas["entre_turnos"]))
             partes.append(("voz_dialogo", texto, voces.get(hablante)))
     elif reflexion:
         titulo_ref = cfg_ref.get("presentacion", "Reflexión.")
-        partes += [("pausa", 2.0), ("voz_ref", titulo_ref), ("pausa", 0.6), ("voz_ref", reflexion)]
+        partes += [("pausa", pausas["antes_reflexion"]), ("voz_ref", titulo_ref),
+                   ("pausa", pausas["tras_presentacion"]), ("voz_ref", reflexion)]
     if config.get("cierre"):
-        partes += [("pausa", 1.5), ("voz_ref", config["cierre"])]
+        partes += [("pausa", pausas["antes_cierre"]), ("voz_ref", config["cierre"])]
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         archivos = []
         for i, (tipo, valor, *extra) in enumerate(partes):
-            f = tmp / f"{i:03d}.mp3"
+            f = tmp / f"{i:03d}.{'wav' if tipo.startswith('voz') else 'mp3'}"
             if tipo.startswith("voz"):
                 modo = {"voz": "lectura", "voz_ref": "reflexion", "voz_dialogo": "dialogo"}[tipo]
                 cfg_voz = cfg_para(cfg, modo)
@@ -241,7 +268,11 @@ def narrar(pasaje, config: dict, destino: Path, reflexion=None) -> float:
         filtro = "".join(f"[{i}:a]aresample=44100,aformat=channel_layouts=mono[a{i}];"
                          for i in range(len(archivos)))
         filtro += "".join(f"[a{i}]" for i in range(len(archivos)))
-        filtro += f"concat=n={len(archivos)}:v=0:a=1[out]"
+        filtro += f"concat=n={len(archivos)}:v=0:a=1"
+        tempo = float(cfg.get("tempo", 1.0))
+        if abs(tempo - 1.0) > 0.001:  # acelera sin cambiar el tono de la voz
+            filtro += f",atempo={tempo}"
+        filtro += "[out]"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entradas,
                         "-filter_complex", filtro, "-map", "[out]", str(voz)], check=True)
 

@@ -6,6 +6,10 @@ on:
       fecha:
         description: "Fecha AAAA-MM-DD para generar un episodio de prueba (vacío = muestras de voces)"
         required: false
+      variantes:
+        description: "Comparar variantes de ritmo/voz para esa fecha"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,8 +31,11 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FECHA: ${{ github.event.inputs.fecha }}
+          VARIANTES: ${{ github.event.inputs.variantes }}
         run: |
-          if [ -n "$FECHA" ]; then
+          if [ "$VARIANTES" = "true" ]; then
+            python tools/variantes.py --fecha "$FECHA"
+          elif [ -n "$FECHA" ]; then
             python main.py --fecha "$FECHA" --prueba
           else
             python tools/muestras.py
