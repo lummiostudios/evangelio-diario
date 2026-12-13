@@ -10,6 +10,9 @@ on:
       fecha:
         description: "Fecha del episodio de prueba (AAAA-MM-DD)"
         required: false
+      voces:
+        description: "IDs de voces separados por coma"
+        required: false
 
 permissions:
   contents: write
@@ -29,10 +32,10 @@ jobs:
       - name: Ejecutar
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ACCION: ${{ github.event.inputs.accion }}
           FECHA: ${{ github.event.inputs.fecha }}
+          VOCES: ${{ github.event.inputs.voces }}
         run: |
           if [ "$ACCION" = "explorar" ]; then
             python tools/elevenlabs_explorar.py

@@ -145,6 +145,28 @@ def _openai(texto: str, cfg: dict, destino: Path) -> None:
     destino.write_bytes(r.content)
 
 
+def _elevenlabs(texto: str, cfg: dict, destino: Path) -> None:
+    voz = cfg["elevenlabs_voz"]
+    r = requests.post(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voz}",
+        params={"output_format": "mp3_44100_128"},
+        headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+        json={
+            "text": texto,
+            "model_id": cfg.get("elevenlabs_modelo", "eleven_v3"),
+            "language_code": "es",
+            "voice_settings": {
+                "stability": float(cfg.get("elevenlabs_estabilidad", 0.5)),
+                "similarity_boost": 0.75,
+            },
+        },
+        timeout=300,
+    )
+    if not r.ok:
+        raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:300]}")
+    destino.write_bytes(r.content)
+
+
 def _silencio(segundos: float, destino: Path) -> None:
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
@@ -167,7 +189,8 @@ def narrar(pasaje, config: dict, destino: Path, reflexion=None) -> float:
     [("A", texto), ("B", texto), ...] (conversación de los domingos)."""
     """Genera el MP3 final en `destino`. Devuelve la duración en segundos."""
     cfg = config["tts"]
-    principal = {"edge": _edge, "azure": _azure, "openai": _openai}[cfg["proveedor"]]
+    principal = {"edge": _edge, "azure": _azure, "openai": _openai,
+                 "elevenlabs": _elevenlabs}[cfg["proveedor"]]
 
     def _una_vez(texto, cfg, destino):
         try:
