@@ -1,0 +1,53 @@
+name: Pruebas ElevenLabs
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "explorar (buscar voces) o episodio (generar prueba)"
+        required: true
+        default: explorar
+      fecha:
+        description: "Fecha del episodio de prueba (AAAA-MM-DD)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Ejecutar
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ACCION: ${{ github.event.inputs.accion }}
+          FECHA: ${{ github.event.inputs.fecha }}
+        run: |
+          if [ "$ACCION" = "explorar" ]; then
+            python tools/elevenlabs_explorar.py
+          else
+            python tools/elevenlabs_episodio.py --fecha "$FECHA"
+          fi
+      - name: Guardar resultados en la rama "muestras"
+        run: |
+          cp -r muestras /tmp/muestras
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan muestras
+          git rm -rq --cached .
+          git clean -fdxq
+          cp -r /tmp/muestras/. .
+          git add -A
+          git commit -qm "Pruebas ElevenLabs"
+          git push -f origin muestras
