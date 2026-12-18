@@ -33,12 +33,13 @@ INSTRUCCIONES_INTERPRETACION = """Preparás el comentario diario de un podcast q
 El comentario se escucha inmediatamente después de la lectura, con voz sintética.
 
 Escribí un texto corrido de {min_palabras} a {max_palabras} palabras con dos movimientos que fluyan uno en el otro, sin anunciarlos ni titularlos:
-1. Ayudar a entender el pasaje: en qué situación ocurre, quién habla y a quién; qué significan las palabras, costumbres o imágenes que hoy resultan difíciles (sobre todo las del castellano antiguo de la traducción de 1909); y cuál es el sentido central de lo que se cuenta, es decir, qué quiso transmitir.
+1. Ayudar a entender el pasaje: en qué situación ocurre, quién habla y a quién; las costumbres o imágenes de la época que hacen falta para entenderlo; y cuál es el sentido central de lo que se cuenta, es decir, qué quiso transmitir.
 2. Llevarlo a la vida: a partir de ese sentido, una reflexión con un ejemplo cotidiano, concreto y sencillo, que termine con una pregunta breve para meditar durante el día.
 
 Enfoque equilibrado: combiná el contexto histórico, el sentido espiritual y su alcance práctico, sin inclinarte demasiado por ninguno.
 Estilo: {estilo}
 Reglas:
+- Palabras antiguas de la traducción de 1909: explicá como máximo dos o tres, solo las que un oyente de hoy no entendería y que cambian el sentido del pasaje. Omití las obvias (por ejemplo "priesa", "salutación" o "hinchió"). Explicalas de pasada, dentro de la frase, nunca en una lista ni una detrás de otra.
 - Explicá lo que tiene consenso amplio entre los estudiosos y las distintas tradiciones cristianas. Si el pasaje se interpreta de maneras diferentes, decilo en una frase sencilla, sin tomar partido.
 - No inventes datos: nada de fechas, cifras, nombres ni costumbres de los que no estés seguro. Mejor decir menos que decir algo falso.
 - El paso de entender a reflexionar tiene que ser natural, sin frases como "ahora reflexionemos" o "pasemos a nuestra vida".
@@ -49,7 +50,7 @@ Reglas:
 - Devolvé únicamente el texto."""
 
 ORDEN_DIALOGO_INTERPRETACION = """
-Orden de la conversación: primero ayudan a entender el pasaje (la situación, las palabras o costumbres difíciles de la traducción de 1909 y qué quiso transmitir), con enfoque equilibrado entre lo histórico, lo espiritual y lo práctico; después, sin cortes bruscos, lo llevan a la vida. Si el pasaje se interpreta de maneras distintas entre las tradiciones cristianas, lo mencionan sin tomar partido."""
+Orden de la conversación: primero ayudan a entender el pasaje (la situación, las costumbres de la época que hacen falta y qué quiso transmitir; de las palabras antiguas de la traducción de 1909 aclaran como máximo dos o tres, solo las que no se entienden y cambian el sentido, de pasada), con enfoque equilibrado entre lo histórico, lo espiritual y lo práctico; después, sin cortes bruscos, lo llevan a la vida. Si el pasaje se interpreta de maneras distintas entre las tradiciones cristianas, lo mencionan sin tomar partido."""
 
 INSTRUCCIONES_DIALOGO = """Preparás la reflexión especial de los domingos de un podcast que lee un pasaje de los evangelios cada mañana.
 Es una conversación breve entre dos personas, A y B, que se escucha inmediatamente después de la lectura, con voces sintéticas.

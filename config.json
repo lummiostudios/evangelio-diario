@@ -49,7 +49,11 @@
           "edge_voz": "es-UY-ValentinaNeural"
         }
       }
-    }
+    },
+    "formato": "interpretacion",
+    "presentacion_interpretacion": "Para entender el pasaje y llevarlo a la vida.",
+    "min_palabras_interpretacion": 280,
+    "max_palabras_interpretacion": 360
   },
   "musica": {
     "activa": true,
