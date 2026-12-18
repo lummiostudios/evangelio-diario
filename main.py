@@ -25,10 +25,14 @@ def main() -> None:
     p.add_argument("--solo-texto", action="store_true")
     p.add_argument("--proximos", type=int, default=0)
     p.add_argument("--forzar", action="store_true", help="regenerar aunque ya exista")
+    p.add_argument("--formato", choices=["reflexion", "interpretacion"],
+                   help="formato de la reflexión (por defecto, el de config.json)")
     p.add_argument("--prueba", action="store_true",
                    help="genera el audio en muestras/ sin publicarlo ni tocar el feed")
     args = p.parse_args()
 
+    if args.formato:
+        config.setdefault("reflexion", {})["formato"] = args.formato
     hoy = datetime.now(ZoneInfo(config["zona_horaria"])).date()
     fecha = date.fromisoformat(args.fecha) if args.fecha else hoy
 

@@ -264,7 +264,11 @@ def narrar(pasaje, config: dict, destino: Path, reflexion=None) -> float:
                 partes.append(("pausa", pausas["entre_turnos"]))
             partes.append(("voz_dialogo", texto, voces.get(hablante)))
     elif reflexion:
-        titulo_ref = cfg_ref.get("presentacion", "Reflexión.")
+        if cfg_ref.get("formato") == "interpretacion":
+            titulo_ref = cfg_ref.get("presentacion_interpretacion",
+                                     "Para entender el pasaje y llevarlo a la vida.")
+        else:
+            titulo_ref = cfg_ref.get("presentacion", "Reflexión.")
         partes += [("pausa", pausas["antes_reflexion"]), ("voz_ref", titulo_ref),
                    ("pausa", pausas["tras_presentacion"]), ("voz_ref", reflexion)]
     if config.get("cierre"):

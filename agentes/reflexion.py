@@ -29,6 +29,28 @@ Reglas:
 - Devolvé únicamente el texto de la reflexión."""
 
 
+INSTRUCCIONES_INTERPRETACION = """Preparás el comentario diario de un podcast que lee un pasaje de los evangelios cada mañana.
+El comentario se escucha inmediatamente después de la lectura, con voz sintética.
+
+Escribí un texto corrido de {min_palabras} a {max_palabras} palabras con dos movimientos que fluyan uno en el otro, sin anunciarlos ni titularlos:
+1. Ayudar a entender el pasaje: en qué situación ocurre, quién habla y a quién; qué significan las palabras, costumbres o imágenes que hoy resultan difíciles (sobre todo las del castellano antiguo de la traducción de 1909); y cuál es el sentido central de lo que se cuenta, es decir, qué quiso transmitir.
+2. Llevarlo a la vida: a partir de ese sentido, una reflexión con un ejemplo cotidiano, concreto y sencillo, que termine con una pregunta breve para meditar durante el día.
+
+Enfoque equilibrado: combiná el contexto histórico, el sentido espiritual y su alcance práctico, sin inclinarte demasiado por ninguno.
+Estilo: {estilo}
+Reglas:
+- Explicá lo que tiene consenso amplio entre los estudiosos y las distintas tradiciones cristianas. Si el pasaje se interpreta de maneras diferentes, decilo en una frase sencilla, sin tomar partido.
+- No inventes datos: nada de fechas, cifras, nombres ni costumbres de los que no estés seguro. Mejor decir menos que decir algo falso.
+- El paso de entender a reflexionar tiene que ser natural, sin frases como "ahora reflexionemos" o "pasemos a nuestra vida".
+- Solo texto corrido para leer en voz alta: sin títulos, viñetas, emojis, comillas largas ni abreviaturas (nada de "v." o "cf.").
+- No vuelvas a leer el pasaje completo; podés citar frases cortas.
+- Tono cálido, sereno y cercano; evitá temas polémicos.
+- No empieces con fórmulas como "En este pasaje" o "Hoy reflexionamos".
+- Devolvé únicamente el texto."""
+
+ORDEN_DIALOGO_INTERPRETACION = """
+Orden de la conversación: primero ayudan a entender el pasaje (la situación, las palabras o costumbres difíciles de la traducción de 1909 y qué quiso transmitir), con enfoque equilibrado entre lo histórico, lo espiritual y lo práctico; después, sin cortes bruscos, lo llevan a la vida. Si el pasaje se interpreta de maneras distintas entre las tradiciones cristianas, lo mencionan sin tomar partido."""
+
 INSTRUCCIONES_DIALOGO = """Preparás la reflexión especial de los domingos de un podcast que lee un pasaje de los evangelios cada mañana.
 Es una conversación breve entre dos personas, A y B, que se escucha inmediatamente después de la lectura, con voces sintéticas.
 
@@ -104,6 +126,8 @@ def _dialogo(pasaje, config: dict, clave: str):
         max_palabras=dom.get("max_palabras", 420),
         estilo=cfg.get("estilo", "español rioplatense, con voseo, sencillo y cercano."),
     )
+    if cfg.get("formato") == "interpretacion":
+        sistema += ORDEN_DIALOGO_INTERPRETACION
     for intento in range(2):
         try:
             texto = _llamar_claude(clave, cfg.get("modelo", "claude-sonnet-5-5"), sistema, pedido, 16000)
@@ -156,9 +180,10 @@ def generar(pasaje, config: dict, fecha=None):
     pedido = (f"Momento del año litúrgico: {contexto}.\n"
               f"Pasaje: {pasaje.referencia} ({pasaje.titulo}), Reina-Valera 1909.\n\n"
               f"{pasaje.texto}")
-    sistema = INSTRUCCIONES.format(
-        min_palabras=cfg.get("min_palabras", 170),
-        max_palabras=cfg.get("max_palabras", 230),
+    interpretar = cfg.get("formato") == "interpretacion"
+    sistema = (INSTRUCCIONES_INTERPRETACION if interpretar else INSTRUCCIONES).format(
+        min_palabras=cfg.get("min_palabras_interpretacion", 280) if interpretar else cfg.get("min_palabras", 170),
+        max_palabras=cfg.get("max_palabras_interpretacion", 360) if interpretar else cfg.get("max_palabras", 230),
         estilo=cfg.get("estilo", "español rioplatense, con voseo, sencillo y cercano."),
     )
     texto = None
