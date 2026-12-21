@@ -5,8 +5,12 @@
     <link>https://lummiostudios.github.io/evangelio-diario/</link>
     <atom:link href="https://lummiostudios.github.io/evangelio-diario/feed.xml" rel="self" type="application/rss+xml"/>
     <language>es</language>
-    <description>Empieza el día con un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909. Incluye una breve reflexión generada con inteligencia artificial. Los domingos, la reflexión es una conversación entre dos voces, también generada con inteligencia artificial.</description>
-    <itunes:summary>Empieza el día con un pasaje de los evangelios leído en voz alta. Texto: Reina-Valera 1909. Incluye una breve reflexión generada con inteligencia artificial. Los domingos, la reflexión es una conversación entre dos voces, también generada con inteligencia artificial.</itunes:summary>
+    <description>Cada mañana, un pasaje de los evangelios en unos cinco minutos para escucharlo, entenderlo, meditarlo y llevarlo a la vida. Después de la lectura, te contamos el contexto y qué quiso transmitir, y cerramos con una reflexión y una pregunta para meditar durante el día. Los domingos, la reflexión es una conversación entre dos voces.
+
+Texto bíblico: Reina-Valera 1909 (dominio público). Las voces, la interpretación y la reflexión se generan con inteligencia artificial.</description>
+    <itunes:summary>Cada mañana, un pasaje de los evangelios en unos cinco minutos para escucharlo, entenderlo, meditarlo y llevarlo a la vida. Después de la lectura, te contamos el contexto y qué quiso transmitir, y cerramos con una reflexión y una pregunta para meditar durante el día. Los domingos, la reflexión es una conversación entre dos voces.
+
+Texto bíblico: Reina-Valera 1909 (dominio público). Las voces, la interpretación y la reflexión se generan con inteligencia artificial.</itunes:summary>
     <itunes:author>Por Lummio Studios: Esteban Martínez</itunes:author>
     <itunes:owner>
       <itunes:name>Por Lummio Studios: Esteban Martínez</itunes:name>
