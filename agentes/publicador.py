@@ -69,13 +69,15 @@ def generar_feed(config: dict) -> Path:
         titulo = f"{e['referencia']} · {e['titulo']}"
         if e.get("ocasion"):
             titulo = f"{e['ocasion']} · {titulo}"
-        descripcion = f"{e['texto']}\n\n{e['referencia']} — Reina-Valera 1909 (dominio público)."
-        if e.get("reflexion"):
-            if e.get("reflexion_conversada"):
-                rotulo = "Reflexión conversada (diálogo y voces generados con inteligencia artificial)"
-            else:
-                rotulo = "Reflexión (generada con inteligencia artificial)"
-            descripcion += f"\n\n{rotulo}:\n{e['reflexion']}"
+        # Sin el texto leído: solo la referencia y qué trae el episodio
+        encabezado = f"{e['ocasion']}. " if e.get("ocasion") else ""
+        descripcion = (
+            f"{encabezado}{e['referencia']}: {e['titulo']}.\n\n"
+            "Lectura del evangelio y comentario para entenderlo, meditarlo y llevarlo a la vida"
+            + (", hoy en formato de conversación." if e.get("reflexion_conversada") else ".")
+            + "\n\nTexto bíblico: Reina-Valera 1909 (dominio público). "
+            "Comentario y voces generados con inteligencia artificial."
+        )
         items.append(f"""    <item>
       <title>{escape(titulo)}</title>
       <description>{escape(descripcion)}</description>
